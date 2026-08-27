@@ -24,7 +24,7 @@ if not SKIP_SEARCH: sys.tracebacklimit = 0
 
 print(f'Elementary cellular automaton complexity')
 print(f'  rule {RULE_NUMBER:d}, {LENGTH:d} cells', end='')
-if SKIP_SEARCH: print(f', skip sttractor search', end='')
+if SKIP_SEARCH: print(f', skip attractor search', end='')
 if iterations == 0: print(f', exact solution', end='')
 else: print(f', {iterations:d} iteration simulation', end='')
 if NET_INFORMATION_GAIN: print(f', secondary', end='')
