@@ -41,7 +41,7 @@ for attractor in attractors:
     print(f' including state {attractor[0]:d}:')
   if iterations == 0: # exact solution
     probabilities = eca.compute_probabilities(matrix, attractor)
-  else: # simulation using random simulation
+  else: # simulation using random stimulation
     probabilities = eca.estimate_probabilities(matrix, attractor, iterations)
   if NET_INFORMATION_GAIN: # use secondary complexity measure
     (e, c) = eca.compute_gamma_complexity(matrix, attractor, probabilities)
