@@ -127,7 +127,7 @@ def compute_probabilities(matrix, attractor, ratios = False):
   syms = list(syms) if isinstance(syms, tuple) else [syms]
   probability_ratios = sympy.linsolve((sympy.Matrix(X), sympy.Matrix(x)), syms)
   probability_ratios = list(probability_ratios)[0] # convert to a tuple
-  if ratios: return([str(prob) for prob in probability_ratios])
+  if ratios: return(probability_ratios)
   return([prob.evalf() for prob in probability_ratios])
 
 # compute_complexity(): returns (entropy, complexity) given probabilities list;
@@ -141,6 +141,20 @@ def compute_complexity(probabilities):
     entropy += probabilities[i] * information
     complexity += probabilities[i] * information * information
   return (entropy, math.sqrt(complexity - entropy * entropy))
+
+# Use this version after calling compute_probabilities(matrix, attractor, True)
+# to do symbolic computation in order to get exact results (non-rounded),
+# then apply .evalf() or .evalf(n) on the returned values.
+from sympy import log, sqrt, S
+def compute_complexity_from_ratios(probability_ratios):
+    entropy = S.Zero
+    complexity = S.Zero
+    for p in probability_ratios:
+        if p == 0: continue
+        information = -log(p, 2)
+        entropy += p * information
+        complexity += p * information**2
+    return (entropy, sqrt(complexity - entropy**2))
 
 # compute_gamma_complexity(): returns (entropy, gammaComplexity) given
 #   transition matrix, attractor and probabilities lists (synchronized);
