@@ -31,7 +31,7 @@ def create_matrix(rule_number, length):
   return(matrix)
 
 # find_attractors(): given a transition matrix, returns a list of attractors
-#   (each of which is a list of states identified by integers) by finding
+#   (each of which is a sorted list of states identified by integers) by finding
 #   isolated subsets of the states that are interconnected only among
 #   themselves, in the steady-state, after eliminating transient states
 def find_attractors(matrix):
@@ -92,7 +92,7 @@ def find_attractors(matrix):
         flags[s] = TRANSIENT
         break
     if flags[s] == TRANSIENT: continue # cul-te-sac
-    attractors.append(list(attractor)) # yes, save it
+    attractors.append(sorted(list(attractor))) # yes, save it
     for i in attractor: flags[i] = TRANSIENT # treat as transient next iteration
   return(attractors)
 
